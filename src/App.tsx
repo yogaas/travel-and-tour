@@ -1,6 +1,14 @@
 import { Routes, Route } from 'react-router-dom';
 import Layout from './components/layout/Layout';
 import Home from './pages/Home';
+import Packages from './pages/Packages';
+import Destinations from './pages/Destinations';
+import Blog from './pages/Blog';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import PackageDetail from './pages/PackageDetail';
+import DestinationDetail from './pages/DestinationDetail';
+import BlogDetail from './pages/BlogDetail';
 
 // Placeholder Pages
 const PlaceholderPage = ({ title }: { title: string }) => (
@@ -15,11 +23,14 @@ export default function App() {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Home />} />
-        <Route path="packages" element={<PlaceholderPage title="Our Packages" />} />
-        <Route path="destinations" element={<PlaceholderPage title="Destinations" />} />
-        <Route path="blog" element={<PlaceholderPage title="Travel Blog" />} />
-        <Route path="about" element={<PlaceholderPage title="About Us" />} />
-        <Route path="contact" element={<PlaceholderPage title="Contact Us" />} />
+        <Route path="packages" element={<Packages />} />
+        <Route path="packages/:id" element={<PackageDetail />} />
+        <Route path="destinations" element={<Destinations />} />
+        <Route path="destinations/:id" element={<DestinationDetail />} />
+        <Route path="blog" element={<Blog />} />
+        <Route path="blog/:id" element={<BlogDetail />} />
+        <Route path="about" element={<About />} />
+        <Route path="contact" element={<Contact />} />
         <Route path="login" element={<PlaceholderPage title="Sign In" />} />
       </Route>
     </Routes>
